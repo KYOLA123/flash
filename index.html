@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcard Master</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+  
+  <div class="app-wrapper">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo">⚡</span>
+        <div>
+          <h2>Flashcard Master</h2>
+          <p class="tagline">Study smarter with auto-voiced 3D flashcards and mastery tracking.</p>
+        </div>
+      </div>
+      <div class="header-btns">
+        <button id="themeToggleBtn" class="btn-subtle">🌙 Theme</button>
+        <button id="autoReadToggle" class="btn-voice active">🔊 Auto-Read: ON</button>
+      </div>
+    </header>
+
+    <!-- Side Vocabulary Bar / Top Pill Bar on Mobile -->
+    <div class="vocab-bar">
+      <span class="vocab-label">📑 Keywords:</span>
+      <div class="vocab-chips">
+        <span class="chip">Mitochondria</span>
+        <span class="chip">Big-O</span>
+        <span class="chip">Magna Carta</span>
+        <span class="chip">Avogadro</span>
+        <span class="chip">Photosynthesis</span>
+      </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="main-container">
+
+      <!-- VIEW 1: HOME DASHBOARD -->
+      <section id="homeView" class="view-panel active">
+        
+        <div class="action-bar">
+          <button id="openAddModalBtn" class="btn-secondary">+ Add Card</button>
+          <button id="startStudyBtn" class="btn-gradient">🚀 Start Study</button>
+        </div>
+
+        <div class="subject-grid">
+          <div class="subject-card bg-grad-1">
+            <h4>🧬 Biology</h4>
+            <p>15 Flashcards</p>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 70%"></div></div>
+          </div>
+          <div class="subject-card bg-grad-2">
+            <h4>💻 Computer Science</h4>
+            <p>15 Flashcards</p>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 50%"></div></div>
+          </div>
+          <div class="subject-card bg-grad-3">
+            <h4>🌍 World History</h4>
+            <p>15 Flashcards</p>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 40%"></div></div>
+          </div>
+        </div>
+
+        <div class="overall-progress-card">
+          <h3>Overall Progress</h3>
+          <div class="stats-row">
+            <div class="stat-item"><span id="statCardsCount" class="stat-num">15</span><span class="stat-lbl">Total Cards</span></div>
+            <div class="stat-item"><span id="statMasteredCount" class="stat-num">0</span><span class="stat-lbl">Mastered</span></div>
+          </div>
+        </div>
+
+        <div class="card-list-box">
+          <h3>Manage Flashcards</h3>
+          <div id="cardList" class="card-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: STUDY MODE -->
+      <section id="studyView" class="view-panel">
+        <div class="study-top">
+          <span id="studyProgress" class="progress-pill">Card 1 of 12</span>
+          <button id="studyVoiceReplay" class="btn-subtle">🔊 Replay Voice</button>
+        </div>
+
+        <div class="card-stage">
+          <div id="flashcard" class="flashcard">
+            <div class="card-face card-front">
+              <span class="card-tag">QUESTION</span>
+              <p id="cardQuestionText">What is the main function of the Mitochondria?</p>
+              <small class="hint">Tap card or click 'Flip Card' below</small>
+            </div>
+            <div class="card-face card-back">
+              <span class="card-tag">ANSWER</span>
+              <p id="cardAnswerText">Produces cellular energy in the form of ATP through respiration.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="study-actions">
+          <button id="flipBtn" class="btn-flip">🔄 Flip Card</button>
+          <div class="know-actions">
+            <button id="knowBtn" class="btn-know">✅ Know</button>
+            <button id="dontKnowBtn" class="btn-dontknow">❌ Don't Know</button>
+          </div>
+          <button id="studyBackHomeBtn" class="btn-outline">🏠 Back to Home</button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: RESULTS MODE -->
+      <section id="resultsView" class="view-panel">
+        <div class="results-box">
+          <div class="score-circle">
+            <span id="scorePercent">85%</span>
+            <small>Score</small>
+          </div>
+          <h2>Session Complete!</h2>
+          <div class="results-breakdown">
+            <div class="res-badge green"><span id="resKnow">10</span> Known</div>
+            <div class="res-badge red"><span id="resDontKnow">2</span> Review</div>
+          </div>
+          <div class="results-actions">
+            <button id="startOverBtn" class="btn-gradient">🔄 Start Over</button>
+            <button id="resultsBackHomeBtn" class="btn-outline">🏠 Back to Home</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal for Adding Flashcard -->
+  <div id="addModal" class="modal">
+    <div class="modal-content">
+      <h3>Add Flashcard</h3>
+      <form id="addCardForm">
+        <label>Category:</label>
+        <select id="newCardCategory" required>
+          <option value="biology">🧬 Biology</option>
+          <option value="cs">💻 Computer Science</option>
+          <option value="history">🌍 World History</option>
+        </select>
+        <label>Front (Question):</label>
+        <textarea id="newCardFront" rows="2" required></textarea>
+        <label>Back (Answer):</label>
+        <textarea id="newCardBack" rows="2" required></textarea>
+        <div class="modal-btns">
+          <button type="button" id="cancelModalBtn" class="btn-outline">Cancel</button>
+          <button type="submit" class="btn-gradient">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
